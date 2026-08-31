@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: whatsapp-bot-v3-free
+    runtime: node
+    rootDir: bot
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: BOT_API_SECRET
+        sync: false
+      - key: AUTH_DIR
+        value: ./auth_info
