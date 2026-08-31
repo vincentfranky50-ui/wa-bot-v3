@@ -1,0 +1,16 @@
+services:
+  - type: worker
+    name: whatsapp-bot-v3
+    runtime: node
+    rootDir: bot
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: BOT_API_SECRET
+        sync: false
+      - key: AUTH_DIR
+        value: /opt/render/project/src/auth_info
+    disk:
+      name: whatsapp-session
+      mountPath: /opt/render/project/src/auth_info
+      sizeGB: 1
